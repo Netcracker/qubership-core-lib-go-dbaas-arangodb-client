@@ -6777,6 +6777,53 @@ func (_c *MockClient_ShutdownInfo_Call) RunAndReturn(run func(context.Context, s
 	return _c
 }
 
+// ShutdownWithOptions provides a mock function with given fields: ctx, opts
+func (_m *MockClient) ShutdownWithOptions(ctx context.Context, opts *arangodb.ShutdownOptions) error {
+	ret := _m.Called(ctx, opts)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ShutdownWithOptions")
+	}
+
+	var r0 error
+	if rf, ok := ret.Get(0).(func(context.Context, *arangodb.ShutdownOptions) error); ok {
+		r0 = rf(ctx, opts)
+	} else {
+		r0 = ret.Error(0)
+	}
+
+	return r0
+}
+
+// MockClient_ShutdownWithOptions_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ShutdownWithOptions'
+type MockClient_ShutdownWithOptions_Call struct {
+	*mock.Call
+}
+
+// ShutdownWithOptions is a helper method to define mock.On call
+//   - ctx context.Context
+//   - opts *arangodb.ShutdownOptions
+func (_e *MockClient_Expecter) ShutdownWithOptions(ctx interface{}, opts interface{}) *MockClient_ShutdownWithOptions_Call {
+	return &MockClient_ShutdownWithOptions_Call{Call: _e.mock.On("ShutdownWithOptions", ctx, opts)}
+}
+
+func (_c *MockClient_ShutdownWithOptions_Call) Run(run func(ctx context.Context, opts *arangodb.ShutdownOptions)) *MockClient_ShutdownWithOptions_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		run(args[0].(context.Context), args[1].(*arangodb.ShutdownOptions))
+	})
+	return _c
+}
+
+func (_c *MockClient_ShutdownWithOptions_Call) Return(_a0 error) *MockClient_ShutdownWithOptions_Call {
+	_c.Call.Return(_a0)
+	return _c
+}
+
+func (_c *MockClient_ShutdownWithOptions_Call) RunAndReturn(run func(context.Context, *arangodb.ShutdownOptions) error) *MockClient_ShutdownWithOptions_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // StartReplicationSync provides a mock function with given fields: ctx, dbName, opts
 func (_m *MockClient) StartReplicationSync(ctx context.Context, dbName string, opts arangodb.ReplicationSyncOptions) (arangodb.ReplicationSyncResult, error) {
 	ret := _m.Called(ctx, dbName, opts)
